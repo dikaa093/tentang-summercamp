@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Homayon Sarozqy</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ==== NAVBAR ==== */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+      padding: 15px 40px;
+      z-index: 1000;
+      transition: 0.3s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 10px 40px;
+    }
+
+    nav .logo {
+      font-weight: 700;
+      color: #ffcc70;
+      font-size: 1.2em;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffcc70;
+    }
+
+    /* ==== HEADER ==== */
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url('homayon.jpg') center/cover no-repeat;
+      animation: fadeIn 2s ease;
+    }
+
+    header img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 3px solid #ffcc70;
+      object-fit: cover;
+      box-shadow: 0 0 30px rgba(255, 204, 112, 0.7);
+      animation: float 3s ease-in-out infinite;
+      margin-bottom: 15px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: #ffcc70;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      max-width: 700px;
+      padding: 15px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: #eee;
+    }
+
+    /* ==== SECTION ==== */
+    section {
+      max-width: 900px;
+      margin: 100px auto;
+      padding: 20px;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: 1s ease all;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      color: #ffcc70;
+      border-left: 4px solid #ffcc70;
+      padding-left: 10px;
+      margin-bottom: 20px;
+      font-size: 1.5em;
+    }
+
+    p {
+      line-height: 1.8;
+      color: #eee;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .skill {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 10px 15px;
+      transition: 0.3s;
+    }
+
+    .skill:hover {
+      background: #ffcc70;
+      color: #222;
+      transform: scale(1.05);
+    }
+
+    .contact {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .contact a {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 20px;
+      background-color: #ffcc70;
+      color: #222;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .contact a:hover {
+      background-color: #fff;
+      transform: translateY(-5px);
+    }
+
+    /* ==== SCROLL TOP BUTTON ==== */
+    #toTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #ffcc70;
+      color: #222;
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255,204,112,0.6);
+      opacity: 0;
+      transition: 0.3s;
+    }
+
+    #toTop.show {
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #aaa;
+      font-size: 0.9em;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+      }
+
+      header h1 { font-size: 2em; }
+      section { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==== NAVBAR ==== -->
+  <nav id="navbar">
+    <div class="logo">Summercamp</div>
+    <ul>
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#skills">donasi</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==== HEADER ==== -->
+  <header>
+    <img src="Screenshot 2025-12-10 204138.png" alt="Homayon Sarozqy">
+    <h1>Summercamp</h1>
+  </header>
+
+  <!-- ==== ABOUT ==== -->
+  <section id="about">
+    <h2>Tentang summercamp</h2>
+    <p>
+      Summercamp adalah kegiatan santunan anak yatim dari berbagai rumah yatim berbagai daerah yang dikemas
+dengan kegiatan kemah bersama saat libur sekolah. Acara ini diselenggarakan oleh Yayasan Satu Benih
+dengan bantuan biaya para donatur.
+    </p>
+  </section>
+
+ <!-- ==== DONASI ==== -->
+<section id="skills">
+  <h2>Donasi Summercamp</h2>
+  <p>
+    Klik tombol di bawah ini untuk membantu donasi kegiatan Summercamp.
+  </p>
+  <div style="text-align: center; margin-top: 20px;">
+    <a 
+      href="https://dikaa093.github.io/Donasi-Summercamp/" 
+      target="_blank"
+      style="
+        display: inline-block;
+        padding: 12px 25px;
+        background: #ffcc70;
+        color: #222;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+      "
+    >
+      💛 Donasi Sekarang
+    </a>
+  </div>
+</section>
+
+
+  <!-- ==== CONTACT ==== -->
+  <section id="contact" class="contact">
+    <h2>Kontak</h2>
+    <a href="mailto:homayonsarozky@gmail.com" target="_blank">📧 Email</a>
+    <a href="https://instagram.com/_hmyns" target="_blank">📸 Instagram</a>
+    <a href="https://wa.me/6285692581940" target="_blank">💬 WhatsApp</a>
+    <a href="#" target="_blank">📄 Download CV</a>
+  </section>
+
+  <!-- ==== SCROLL TO TOP ==== -->
+  <button id="toTop">↑</button>
+
+  <footer>
+    © 2025 Homayon Sarozqy. All rights reserved.
+  </footer>
+
+  <script>
+    // ==== Navbar Scroll Effect ====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // ==== Section Reveal Animation ====
+    const sections = document.querySelectorAll('section');
+    window.addEventListener('scroll', () => {
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect().top;
+        if (rect < window.innerHeight - 100) {
+          sec.classList.add('show');
+        }
+      });
+    });
+
+    // ==== Scroll To Top Button ====
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        toTop.classList.add('show');
+      } else {
+        toTop.classList.remove('show');
+      }
+    });
+    toTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
